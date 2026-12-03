@@ -115,6 +115,18 @@ La biblioteca quiere una app, **ReservaSala**, para reservar salas de estudio. A
 **Por qué funciona:** se exploran varias ideas antes de comprometerse con una, y el esquema se discute por su estructura, no por su estética.
 :::
 
+## Proyecto ReservaSala {.unnumbered}
+
+::: {.callout-note appearance="default" icon="false"}
+## ReservaSala · paso 1 de 12: Elegir la fidelidad adecuada
+
+La biblioteca quiere que el alumnado reserve salas de estudio desde el móvil. Hoy se hace en el mostrador y por correo, y en época de exámenes hay colas y salas vacías reservadas por quien no se presenta.
+
+**Tu tarea.** Antes de dibujar nada, decide qué preguntas tiene que responder el primer prototipo (¿se entiende el proceso?, ¿qué datos pide?) y qué fidelidad necesitas para cada una. Anota tres preguntas y, al lado, si se responden con papel, con un esquema digital o con un prototipo navegable.
+
+*ReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.*
+:::
+
 ## Ejercicios graduados
 
 **Básico.** Dibuja tres miniaturas distintas de la pantalla de confirmación de una reserva.

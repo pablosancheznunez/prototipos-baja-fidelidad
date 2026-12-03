@@ -150,6 +150,18 @@ La lista de salas no tiene un solo aspecto. Estados que hay que esquematizar:
 Olvidar estos estados es uno de los fallos más frecuentes: el equipo de desarrollo los resuelve improvisando.
 :::
 
+## Proyecto ReservaSala {.unnumbered}
+
+::: {.callout-note appearance="default" icon="false"}
+## ReservaSala · paso 8 de 12: Diseñar los estados
+
+Las pantallas del tema anterior muestran el caso ideal. En la vida real, la lista de salas puede estar vacía, cargando o fallar.
+
+**Tu tarea.** Dibuja los cinco estados (vacío, cargando, parcial, error e ideal) de la lista de salas disponibles, y el mensaje exacto de cada uno. Revisa que todos ofrezcan una salida.
+
+*ReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.*
+:::
+
 ## Ejercicios graduados
 
 **Básico.** Escribe el texto del estado vacío para un usuario que filtra salas para diez personas.

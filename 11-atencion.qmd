@@ -135,6 +135,18 @@ Rediseño centrado en el bienestar:
 - Horario silencioso por defecto por la noche.
 :::
 
+## Proyecto ReservaSala {.unnumbered}
+
+::: {.callout-note appearance="default" icon="false"}
+## ReservaSala · paso 11 de 12: Cuidar la atención
+
+Las notificaciones podrían recordar la reserva… o convertirse en ruido.
+
+**Tu tarea.** Define la política de notificaciones de ReservaSala: cuáles se envían, cuándo y cómo se desactivan. Limítala a lo que ayuda a la tarea (por ejemplo, un aviso 15 minutos antes) y explica qué descartas y por qué.
+
+*ReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.*
+:::
+
 ## Ejercicios graduados
 
 **Básico.** Clasifica estas notificaciones en útiles o intrusivas: recordatorio de tu reserva; «Hace 3 días que no reservas»; aviso de que tu sala de espera está libre.

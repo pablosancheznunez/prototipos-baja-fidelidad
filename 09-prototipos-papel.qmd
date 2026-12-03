@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Tema 9. Prototipos en papel: técnicas y validación temprana {#sec-tema9}
 
 ::: {.callout-note appearance="default"}
@@ -79,8 +75,7 @@ Después de cada ronda, el equipo junta las observaciones, agrupa los problemas 
 
 `sesiones_prueba` (datos simulados) recoge, para 8 participantes, si completaron cada tarea con un prototipo en papel y con uno digital de baja fidelidad.
 
-```{webr}
-#| autorun: true
+```{r}
 source("datos/funciones_ux.R")
 aggregate(exito ~ prototipo + tarea, data = sesiones_prueba, FUN = sum)
 ```
@@ -89,79 +84,57 @@ aggregate(exito ~ prototipo + tarea, data = sesiones_prueba, FUN = sum)
 
 Calcula la tasa de éxito con intervalo de confianza de la tarea «Reservar una sala» con el prototipo **digital**.
 
-```{webr}
-#| exercise: t9_reservar
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 ```
 
-```{webr}
-#| exercise: t9_reservar
+```{.r .huecos respuestas='["digital"]'}
 d <- subset(sesiones_prueba, prototipo == "______" & tarea == "Reservar una sala")
 tasa_exito(sum(d$exito), nrow(d))
 ```
 
-::: {.hint exercise="t9_reservar"}
+::: {.callout-tip collapse="true"}
+## Pista
 Los valores de la columna `prototipo` son «papel» y «digital».
 :::
 
-::: {.solution exercise="t9_reservar"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 d <- subset(sesiones_prueba, prototipo == "digital" & tarea == "Reservar una sala")
 tasa_exito(sum(d$exito), nrow(d))
 ```
+
 5 de 8 (62,5 %), con un intervalo aproximado del 30 % al 87 %. El intervalo es tan ancho que no permite afirmar que el digital sea mejor que el papel (37,5 %): los dos intervalos se solapan. Lo que sí dicen los datos es que la tarea tiene problemas en los dos.
 :::
-
-```{webr}
-#| exercise: t9_reservar
-#| check: true
-esperado <- tasa_exito(5, 8)
-if (isTRUE(all.equal(unname(as.numeric(.result)), unname(as.numeric(esperado))))) {
-  list(correct = TRUE, message = "Correcto: 5 de 8, con un intervalo muy ancho.")
-} else {
-  list(correct = FALSE, message = "Filtra el prototipo \"digital\".")
-}
-```
 
 ### Ejercicio 9.2 {.unnumbered}
 
 Calcula el **tiempo típico** (media geométrica) de la tarea «Renovar un préstamo» con el prototipo en papel.
 
-```{webr}
-#| exercise: t9_tiempo
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 ```
 
-```{webr}
-#| exercise: t9_tiempo
+```{.r .huecos respuestas='["tiempo_tipico"]'}
 d <- subset(sesiones_prueba, prototipo == "papel" & tarea == "Renovar un préstamo")
 ______(d$tiempo_s)
 ```
 
-::: {.hint exercise="t9_tiempo"}
+::: {.callout-tip collapse="true"}
+## Pista
 La función del libro para la media geométrica es `tiempo_tipico()`.
 :::
 
-::: {.solution exercise="t9_tiempo"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 d <- subset(sesiones_prueba, prototipo == "papel" & tarea == "Renovar un préstamo")
 tiempo_tipico(d$tiempo_s)
 ```
+
 Unos 65 segundos. En papel los tiempos son orientativos, porque dependen de la rapidez del «ordenador humano»: sirven más para comparar tareas que para fijar objetivos.
 :::
-
-```{webr}
-#| exercise: t9_tiempo
-#| check: true
-d <- subset(sesiones_prueba, prototipo == "papel" & tarea == "Renovar un préstamo")
-if (isTRUE(all.equal(as.numeric(.result), tiempo_tipico(d$tiempo_s)))) {
-  list(correct = TRUE, message = paste0("Correcto: ", round(as.numeric(.result)), " segundos."))
-} else {
-  list(correct = FALSE, message = "Usa tiempo_tipico() con la columna tiempo_s.")
-}
-```
 
 ## Caso práctico resuelto
 
@@ -172,6 +145,18 @@ Se recortan las pantallas en papel y se prueba con cinco estudiantes. Roles: **f
 Tarea: «Reserva una sala para tu grupo de cuatro mañana de 16 a 18 h».
 
 Hallazgos: tres de cinco no vieron el filtro de capacidad; dos pensaron que el botón «Reservar» ya confirmaba la reserva. Cambios: mover el filtro junto a la franja y añadir una pantalla de confirmación con resumen. Coste del cambio: diez minutos de dibujo.
+:::
+
+## Proyecto ReservaSala {.unnumbered}
+
+::: {.callout-note appearance="default" icon="false"}
+## ReservaSala · paso 9 de 12: Probar con un prototipo en papel
+
+Tienes pantallas y estados: puedes construir un prototipo en papel y probarlo antes de escribir una línea de código.
+
+**Tu tarea.** Prepara el prototipo en papel de las tres pantallas y sus estados, y un guion de prueba con dos tareas (reservar para hoy; cambiar una reserva). Prueba con cinco personas, anota la tasa de éxito y los tres problemas más frecuentes.
+
+*ReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.*
 :::
 
 ## Ejercicios graduados
@@ -187,7 +172,6 @@ Ejemplos: «Tu grupo ya no puede ir mañana: anula lo que hayas reservado»; «N
 ::: {.webex-solution boton="Ver solución"}
 Porque una explicación cambiaría el comportamiento del participante: se trata de ver qué entiende la interfaz por sí sola.
 :::
-
 
 ## Actividades
 

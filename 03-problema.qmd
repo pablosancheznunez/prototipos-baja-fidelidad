@@ -93,6 +93,18 @@ A partir de la investigación:
 Una buena pregunta HMW no es tan amplia que no oriente («¿cómo mejorar la biblioteca?») ni tan estrecha que imponga la solución («¿cómo hacer una app de reservas?»).
 :::
 
+## Proyecto ReservaSala {.unnumbered}
+
+::: {.callout-note appearance="default" icon="false"}
+## ReservaSala · paso 3 de 12: Definir el problema
+
+La investigación muestra dos grupos: quien estudia en grupo y planifica con días de antelación, y quien busca una sala libre «ahora» entre clases.
+
+**Tu tarea.** Escribe una frase de problema para cada grupo con la estructura del tema («[Persona] necesita [necesidad] porque [hallazgo]») y una pregunta «¿Cómo podríamos…?» por cada una. Elige una para el resto del proyecto y justifica por qué.
+
+*ReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.*
+:::
+
 ## Ejercicios graduados
 
 **Básico.** Reescribe esta pregunta demasiado estrecha: «¿Cómo podríamos añadir un botón de reserva al mapa?».

@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Tema 2. La investigación como base del concepto creativo {#sec-tema2}
 
 ::: {.callout-note appearance="default"}
@@ -124,7 +120,6 @@ Revisa una interfaz (la de tu proyecto o la de la competencia) heurística por h
 Para que la revisión sea fiable, haz que **3 a 5 personas** la hagan por separado y después juntad los hallazgos: una sola persona encuentra alrededor de un tercio de los problemas.
 :::
 
-
 ## 6. Del hallazgo al concepto creativo
 
 Los datos no diseñan solos. El paso de la investigación al concepto tiene tres momentos:
@@ -139,16 +134,14 @@ Un **concepto creativo** viable responde a una oportunidad con una idea que se p
 
 Tres evaluadores han revisado una aplicación de biblioteca. La tabla `hallazgos_heuristicos` (datos simulados) recoge cada problema, la heurística afectada y la severidad que le da cada evaluador.
 
-```{webr}
-#| autorun: true
+```{r}
 source("datos/funciones_ux.R")
 hallazgos_heuristicos
 ```
 
 La función `priorizar_hallazgos()` agrupa por problema, calcula la severidad media y cuántos evaluadores lo detectaron, y ordena:
 
-```{webr}
-#| autorun: true
+```{r}
 priorizar_hallazgos(hallazgos_heuristicos)
 ```
 
@@ -156,76 +149,56 @@ priorizar_hallazgos(hallazgos_heuristicos)
 
 ¿Cuántos problemas tienen prioridad **alta**? Completa el código.
 
-```{webr}
-#| exercise: t2_alta
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 ```
 
-```{webr}
-#| exercise: t2_alta
+```{.r .huecos respuestas='["alta"]'}
 p <- priorizar_hallazgos(hallazgos_heuristicos)
 sum(p$prioridad == "______")
 ```
 
-::: {.hint exercise="t2_alta"}
+::: {.callout-tip collapse="true"}
+## Pista
 Las categorías son «alta», «media» y «baja», en minúsculas.
 :::
 
-::: {.solution exercise="t2_alta"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 p <- priorizar_hallazgos(hallazgos_heuristicos)
 sum(p$prioridad == "alta")
 ```
+
 Dos: el botón «Atrás» que borra el formulario y los mensajes de error genéricos. Son los primeros que hay que resolver en el siguiente esquema.
 :::
-
-```{webr}
-#| exercise: t2_alta
-#| check: true
-if (identical(as.integer(.result), 2L)) {
-  list(correct = TRUE, message = "Correcto: dos problemas de prioridad alta.")
-} else {
-  list(correct = FALSE, message = "Compara la columna prioridad con \"alta\".")
-}
-```
 
 ### Ejercicio 2.2 {.unnumbered}
 
 Un problema detectado por un solo evaluador puede ser una opinión personal; uno detectado por todos, casi seguro un problema real. ¿Qué problema detectaron **menos** evaluadores y a la vez tiene la **menor** severidad media? Escribe el código que lo muestra.
 
-```{webr}
-#| exercise: t2_menor
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 p <- priorizar_hallazgos(hallazgos_heuristicos)
 ```
 
-```{webr}
-#| exercise: t2_menor
+```{.r .huecos respuestas='["p"]'}
 p$problema[nrow(______)]
 ```
 
-::: {.hint exercise="t2_menor"}
+::: {.callout-tip collapse="true"}
+## Pista
 La tabla está ordenada de mayor a menor severidad: el último es el de la fila número `nrow(p)`.
 :::
 
-::: {.solution exercise="t2_menor"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 p$problema[nrow(p)]
 ```
+
 La tipografía de 12 px en los avisos legales: dos evaluadores, severidad media 1,5. No se ignora (el Tema 12 explica por qué el tamaño de letra importa), pero va al final de la lista.
 :::
-
-```{webr}
-#| exercise: t2_menor
-#| check: true
-if (identical(as.character(.result), "Tipografía de 12 px en los avisos legales")) {
-  list(correct = TRUE, message = "Correcto: es el último de la lista priorizada.")
-} else {
-  list(correct = FALSE, message = "Usa nrow(p) para llegar a la última fila.")
-}
-```
 
 ## Laboratorio: ordenación de tarjetas (*card sorting*) {#lab-t2-tarjetas}
 
@@ -323,6 +296,18 @@ Se entrevista a ocho estudiantes sobre cómo buscan sitio para estudiar. Proceso
 El concepto orienta todo el diseño posterior: la información de disponibilidad debe ser lo primero que se ve.
 :::
 
+## Proyecto ReservaSala {.unnumbered}
+
+::: {.callout-note appearance="default" icon="false"}
+## ReservaSala · paso 2 de 12: Investigar antes de diseñar
+
+Con la pregunta clara, toca conocer a quienes reservan. Tienes acceso a las estadísticas de uso de las salas y puedes observar el mostrador durante una mañana.
+
+**Tu tarea.** Redacta un plan de investigación de media página: dos métodos (por ejemplo, observación y análisis de los registros de reservas), qué quieres averiguar con cada uno y qué evidencia te haría cambiar de idea. Añade una revisión heurística del formulario de reserva actual con el laboratorio de este tema.
+
+*ReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.*
+:::
+
 ## Ejercicios graduados
 
 **Básico.** Convierte esta observación en un *insight*: «Muchos estudiantes reservan salas y no aparecen».
@@ -336,7 +321,6 @@ Un *insight* explica el porqué: «Los estudiantes reservan por precaución en v
 ::: {.webex-solution boton="Ver solución"}
 Preguntas abiertas y sobre comportamientos concretos pasados («Cuéntame la última vez que…»), sin sugerir soluciones ni respuestas («¿Te gustaría una app que…?» es una pregunta sesgada).
 :::
-
 
 ## Actividades
 

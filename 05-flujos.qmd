@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Tema 5. Flujos de usuario: modelado y representación {#sec-tema5}
 
 ::: {.callout-note appearance="default"}
@@ -109,8 +105,7 @@ Para decidir cómo agrupar las secciones según el modelo mental de las personas
 
 `flujo_registro` contiene los usuarios que llegan a cada paso del registro en una aplicación de biblioteca (datos simulados). La función `embudo()` calcula la continuidad:
 
-```{webr}
-#| autorun: true
+```{r}
 source("datos/funciones_ux.R")
 e <- embudo(flujo_registro$paso, flujo_registro$usuarios)
 e
@@ -120,75 +115,55 @@ e
 
 ¿En qué paso continúan **menos** personas respecto al paso anterior? Completa el código con la columna adecuada.
 
-```{webr}
-#| exercise: t5_peor
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 e <- embudo(flujo_registro$paso, flujo_registro$usuarios)
 ```
 
-```{webr}
-#| exercise: t5_peor
+```{.r .huecos respuestas='["continua"]'}
 e$paso[which.min(e$______)]
 ```
 
-::: {.hint exercise="t5_peor"}
+::: {.callout-tip collapse="true"}
+## Pista
 La columna que compara con el paso anterior se llama `continua`.
 :::
 
-::: {.solution exercise="t5_peor"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 e$paso[which.min(e$continua)]
 ```
+
 «Crear cuenta»: solo continúa el 70 % de quienes llegan a la pantalla de inicio. Es un punto clásico de abandono. Antes de rediseñarlo, conviene averiguar por qué: ¿hace falta una cuenta para lo que la persona quería hacer?
 :::
-
-```{webr}
-#| exercise: t5_peor
-#| check: true
-if (identical(as.character(.result), "Crear cuenta")) {
-  list(correct = TRUE, message = "Correcto: «Crear cuenta», con un 70 % de continuidad.")
-} else {
-  list(correct = FALSE, message = "Busca el mínimo de la columna continua.")
-}
-```
 
 ### Ejercicio 5.2 {.unnumbered}
 
 ¿Qué porcentaje de quienes llegan a la pantalla de inicio termina con la cuenta activa?
 
-```{webr}
-#| exercise: t5_final
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 e <- embudo(flujo_registro$paso, flujo_registro$usuarios)
 ```
 
-```{webr}
-#| exercise: t5_final
+```{.r .huecos respuestas='["e"]'}
 e$acumulado[nrow(______)]
 ```
 
-::: {.hint exercise="t5_final"}
+::: {.callout-tip collapse="true"}
+## Pista
 El último paso está en la fila número `nrow(e)`.
 :::
 
-::: {.solution exercise="t5_final"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 e$acumulado[nrow(e)]
 ```
+
 El 31,7 %: de cada diez personas que empiezan, solo tres terminan el registro. Quitar pasos que no aporten valor a la persona es la primera hipótesis que habría que probar.
 :::
-
-```{webr}
-#| exercise: t5_final
-#| check: true
-if (isTRUE(all.equal(as.numeric(.result), 31.7))) {
-  list(correct = TRUE, message = "Correcto: el 31,7 % completa el registro.")
-} else {
-  list(correct = FALSE, message = "Usa la columna acumulado en la última fila.")
-}
-```
 
 ## Laboratorio: el embudo de un flujo {#lab-t5-embudo}
 
@@ -243,6 +218,18 @@ Caminos alternativos que el esquema debe contemplar:
 Representarlo con un diagrama de flujo (rectángulos para pantallas, rombos para decisiones) revela pantallas que faltan antes de dibujarlas.
 :::
 
+## Proyecto ReservaSala {.unnumbered}
+
+::: {.callout-note appearance="default" icon="false"}
+## ReservaSala · paso 5 de 12: Dibujar el flujo
+
+Reservar una sala parece sencillo, pero tiene bifurcaciones: no hay salas libres, la reserva coincide con otra, la persona no ha iniciado sesión.
+
+**Tu tarea.** Dibuja el flujo de usuario de «reservar una sala para hoy» desde que se abre la aplicación hasta la confirmación, con al menos dos caminos de error. Cuenta las pantallas del camino feliz: si son más de cinco, busca cuáles se pueden unir.
+
+*ReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.*
+:::
+
 ## Ejercicios graduados
 
 **Básico.** Añade al flujo el caso «la sala reservada está ocupada al llegar».
@@ -256,7 +243,6 @@ Nueva rama tras «llegar a la sala»: decisión «¿Está libre?» → no → pa
 ::: {.webex-solution boton="Ver solución"}
 Aproximadamente: inicio, selección de franja, lista de salas, detalle de sala, confirmación, error de disponibilidad, lista de espera, cancelación e incidencia. Lo importante es que cada decisión del diagrama tenga su pantalla de destino.
 :::
-
 
 ## Actividades
 

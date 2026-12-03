@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Tema 10. Sesgos cognitivos y patrones engañosos {#sec-tema10}
 
 ::: {.callout-note appearance="default"}
@@ -83,8 +79,7 @@ Una pregunta práctica para revisar un diseño: **¿la persona elegiría lo mism
 
 `patrones_enganosos` reúne las categorías de @gray2018 y @mathur2019, con un ejemplo inventado de cada una.
 
-```{webr}
-#| autorun: true
+```{r}
 source("datos/funciones_ux.R")
 patrones_enganosos[, c("fuente", "categoria", "original")]
 ```
@@ -93,42 +88,32 @@ patrones_enganosos[, c("fuente", "categoria", "original")]
 
 ¿Qué categorías aparecen en **las dos** taxonomías? `intersect()` devuelve los elementos comunes a dos vectores.
 
-```{webr}
-#| exercise: t10_comunes
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 g <- patrones_enganosos
 ```
 
-```{webr}
-#| exercise: t10_comunes
+```{.r .huecos respuestas='["Mathur et al. (2019)"]'}
 gray   <- g$categoria[g$fuente == "Gray et al. (2018)"]
 mathur <- g$categoria[g$fuente == "______"]
 intersect(gray, mathur)
 ```
 
-::: {.hint exercise="t10_comunes"}
+::: {.callout-tip collapse="true"}
+## Pista
 Copia el valor exacto de la columna `fuente` para el segundo estudio, con el año entre paréntesis.
 :::
 
-::: {.solution exercise="t10_comunes"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 gray   <- g$categoria[g$fuente == "Gray et al. (2018)"]
 mathur <- g$categoria[g$fuente == "Mathur et al. (2019)"]
 intersect(gray, mathur)
 ```
+
 Ocultación, obstrucción y acción forzada. Son los patrones más estables en la literatura; los de urgencia, escasez y prueba social son más propios del comercio electrónico.
 :::
-
-```{webr}
-#| exercise: t10_comunes
-#| check: true
-if (setequal(as.character(.result), c("Obstrucción", "Ocultación", "Acción forzada"))) {
-  list(correct = TRUE, message = "Correcto: obstrucción, ocultación y acción forzada.")
-} else {
-  list(correct = FALSE, message = "Escribe \"Mathur et al. (2019)\" exactamente.")
-}
-```
 
 ## Caso práctico resuelto
 
@@ -139,6 +124,18 @@ Propuesta de un compañero: al cancelar, mostrar «¿Seguro? Perderás tu priori
 Análisis: combina **culpa** (*confirmshaming*) e **interferencia en la interfaz** (jerarquía visual que empuja una opción). Además, la «pérdida de prioridad para siempre» es falsa.
 
 Alternativa ética: «¿Cancelar la reserva de la sala 2.3 para mañana a las 16:00? La sala quedará libre para otros estudiantes». Dos botones con el mismo peso: «Cancelar reserva» y «Volver». El objetivo de la biblioteca (que se cancele lo que no se usa) coincide con el del usuario.
+:::
+
+## Proyecto ReservaSala {.unnumbered}
+
+::: {.callout-note appearance="default" icon="false"}
+## ReservaSala · paso 10 de 12: Revisar sesgos y patrones engañosos
+
+La biblioteca propone mostrar «¡Solo quedan 2 salas!» para que la gente reserve antes y una casilla premarcada para recibir el boletín.
+
+**Tu tarea.** Analiza las dos propuestas con lo visto en el tema: ¿son urgencia falsa o información útil? ¿Es aceptable la casilla premarcada? Reescribe ambas de forma honesta y justifica la decisión en un párrafo.
+
+*ReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.*
 :::
 
 ## Ejercicios graduados
@@ -154,7 +151,6 @@ La escasez (y la aversión a la pérdida). Si es falso, es un patrón engañoso;
 ::: {.webex-solution boton="Ver solución"}
 Recordatorios con cancelación de un toque, liberación automática si no se confirma la llegada en 15 minutos (anunciada con claridad) y estadísticas visibles del uso de las salas.
 :::
-
 
 ## Actividades
 

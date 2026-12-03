@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Tema 12. Diseño equitativo, inclusivo y accesible {#sec-tema12}
 
 ::: {.callout-note appearance="default"}
@@ -83,8 +79,7 @@ El contraste mínimo AA es de **4,5:1** para el texto normal, **3:1** para el te
 
 ## Práctica en R: comprobar los colores
 
-```{webr}
-#| autorun: true
+```{r}
 source("datos/funciones_ux.R")
 revisar_paleta(paleta_ejemplo)[, c("nombre", "contraste", "texto_normal_AA", "componente_AA")]
 ```
@@ -93,78 +88,57 @@ revisar_paleta(paleta_ejemplo)[, c("nombre", "contraste", "texto_normal_AA", "co
 
 El color de acento `#f29900` no cumple el contraste para texto sobre blanco. ¿Cumple al menos el mínimo de 3:1 para **componentes** (un icono, el borde de un campo)?
 
-```{webr}
-#| exercise: t12_componente
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 ```
 
-```{webr}
-#| exercise: t12_componente
+```{.r .huecos respuestas='["componente"]'}
 cumple_wcag("#f29900", "#ffffff", tipo = "______")
 ```
 
-::: {.hint exercise="t12_componente"}
+::: {.callout-tip collapse="true"}
+## Pista
 Los tipos posibles son «normal», «grande» y «componente».
 :::
 
-::: {.solution exercise="t12_componente"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 cumple_wcag("#f29900", "#ffffff", tipo = "componente")
 ```
+
 `FALSE`: su contraste es 2,25:1. Ni siquiera sirve como único indicador visual de un control; habría que oscurecerlo o acompañarlo de un borde con más contraste.
 :::
-
-```{webr}
-#| exercise: t12_componente
-#| check: true
-if (identical(.result, FALSE) && grepl("componente", .user_code)) {
-  list(correct = TRUE, message = "Correcto: 2,25:1 no llega a 3:1.")
-} else {
-  list(correct = FALSE, message = "Usa tipo = \"componente\".")
-}
-```
 
 ### Ejercicio 12.2 {.unnumbered}
 
 Simula cómo ve los colores de error y éxito una persona con **deuteranopía** y calcula la diferencia de luminosidad entre ellos con `distinguibles()`. Un valor cercano a 1 significa que no se distinguen por luminosidad.
 
-```{webr}
-#| exercise: t12_cvd
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 ```
 
-```{webr}
-#| exercise: t12_cvd
+```{.r .huecos respuestas='["deutan"]'}
 d <- simular_daltonismo(paleta_ejemplo[c("error", "exito")], tipo = "______")
 d
 distinguibles(d[1], d[2])
 ```
 
-::: {.hint exercise="t12_cvd"}
+::: {.callout-tip collapse="true"}
+## Pista
 Los tipos son «protan», «deutan» y «tritan».
 :::
 
-::: {.solution exercise="t12_cvd"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 d <- simular_daltonismo(paleta_ejemplo[c("error", "exito")], tipo = "deutan")
 d
 distinguibles(d[1], d[2])
 ```
+
 Alrededor de 1,3: con deuteranopía, el rojo de error y el verde de éxito se convierten en dos marrones oliva casi iguales, muy lejos del 3:1 que se pide para distinguir componentes. Los mensajes deben llevar icono y texto.
 :::
-
-```{webr}
-#| exercise: t12_cvd
-#| check: true
-esperado <- {d <- simular_daltonismo(paleta_ejemplo[c("error", "exito")], "deutan"); distinguibles(d[1], d[2])}
-if (isTRUE(all.equal(unname(as.numeric(.result)), unname(esperado)))) {
-  list(correct = TRUE, message = paste0("Correcto: ", round(as.numeric(.result), 2), ", muy lejos de 3:1."))
-} else {
-  list(correct = FALSE, message = "Usa tipo = \"deutan\".")
-}
-```
 
 ## Laboratorio: contraste y daltonismo {#lab-t12-contraste}
 
@@ -222,6 +196,18 @@ Revisión del esquema de reserva con criterios WCAG antes de pasar a alta fideli
 - **Lenguaje claro** y alternativas: el mapa del edificio tiene una vista en lista equivalente para lectores de pantalla.
 :::
 
+## Proyecto ReservaSala {.unnumbered}
+
+::: {.callout-note appearance="default" icon="false"}
+## ReservaSala · paso 12 de 12: Diseñar para todas las personas
+
+El servicio lo usarán personas con lector de pantalla, con baja visión o que no dominan el español.
+
+**Tu tarea.** Revisa tus esquemas con la lista del tema: contraste, tamaño de las zonas táctiles, orden de lectura, etiquetas de los campos y lenguaje claro. Anota tres cambios y vuelve a probar una tarea con una persona que use otra forma de acceso (por ejemplo, solo teclado o el zoom al 200 %).
+
+*ReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.*
+:::
+
 ## Ejercicios graduados
 
 **Básico.** Anota en un esquema el orden de foco para navegar con teclado la pantalla de confirmación.
@@ -235,7 +221,6 @@ Orden lógico: título (resumen de la reserva) → datos de la reserva → «Añ
 ::: {.webex-solution boton="Ver solución"}
 Ofrecer una alternativa equivalente (lista por plantas), etiquetas accesibles en cada sala del mapa, navegación con teclado y no depender del color para indicar disponibilidad.
 :::
-
 
 ## Actividades
 

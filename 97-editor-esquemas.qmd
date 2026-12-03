@@ -1,0 +1,73 @@
+# Taller: editor de esquemas de página {#sec-editor-esquemas}
+
+En este taller dibujas esquemas de página directamente en el navegador, con los mismos bloques que usarías en papel o en Figma: cabecera, buscador, listas, tarjetas, campos y botones. El editor revisa algunos problemas frecuentes mientras trabajas y te deja descargar el resultado en **SVG** (para editarlo después en Figma, Penpot o Inkscape) o en **PNG** (para pegarlo en un informe o una presentación).
+
+::: {.callout-note appearance="simple"}
+## Cómo se usa
+1. Elige el lienzo (**móvil** o **escritorio**). Las bandas rojizas son las columnas de la retícula del [Tema 7](07-wireframes.qmd).
+2. Pulsa un bloque de la paleta para añadirlo. Arrástralo para colocarlo y usa el tirador rosa de la esquina para cambiar su tamaño. Todo se ajusta a una rejilla de 8 px.
+3. Escribe el texto del bloque seleccionado en el panel de la derecha (por ejemplo, la etiqueta de un campo o el verbo de un botón).
+4. Lee la **revisión**: señala solapamientos, botones demasiado pequeños para el dedo, campos sin etiqueta o pantallas sin acción principal.
+:::
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+```{=html}
+<style>
+.ee-barra{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.6rem}
+.ee-barra select{max-width:14rem}
+.ee-sep{width:.6rem}
+.ee-cuerpo{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 15rem;gap:.8rem;align-items:start}
+@media (max-width: 1100px){.ee-cuerpo{grid-template-columns:1fr}}
+.ee-paleta{display:flex;flex-direction:column;gap:.3rem}
+@media (max-width: 1100px){.ee-paleta{flex-direction:row;flex-wrap:wrap}}
+.ee-pieza{font-size:.82rem;text-align:left;padding:.3rem .5rem;border:1px solid var(--bs-border-color);border-radius:.3rem;background:var(--bs-body-bg);color:var(--bs-body-color)}
+.ee-pieza:hover,.ee-pieza:focus-visible{border-color:var(--bs-primary)}
+.ee-titulo{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--bs-secondary-color);margin:.2rem 0}
+.ee-zona{overflow:auto;max-height:780px;border:1px solid var(--bs-border-color);border-radius:.4rem;padding:.6rem;background:repeating-conic-gradient(rgba(127,127,127,.08) 0 25%,transparent 0 50%) 0 0/16px 16px}
+.ee-lienzo{display:block;margin:auto;max-width:100%;height:auto;touch-action:none;user-select:none}
+.ee-bloque{cursor:move;outline:none}
+.ee-bloque:focus-visible .ee-caja{stroke:#d6336c;stroke-width:3}
+.ee-tirador{cursor:nwse-resize}
+.ee-panel input{width:100%;margin:.2rem 0}
+.ee-pos{font-size:.82rem;color:var(--bs-secondary-color);min-height:1.2rem}
+.ee-acciones{display:flex;gap:.4rem;margin:.4rem 0 .8rem}
+.ee-revision{padding-left:1.1rem;font-size:.86rem}
+.ee-revision li{margin-bottom:.35rem}
+.ee-mal{color:#b02a37}
+.ee-bien{color:#146c43}
+body.quarto-dark .ee-mal{color:#f1aeb5}
+body.quarto-dark .ee-bien{color:#75b798}
+.ee-ayuda{font-size:.85rem;color:var(--bs-secondary-color);margin-top:.6rem}
+</style>
+<div id="editor-esquemas"></div>
+<script src="editor-esquemas.js"></script>
+```
+:::
+
+## Ejercicios guiados
+
+### Ejercicio 1 · Reservar una sala en el móvil {.unnumbered}
+
+Pulsa **Cargar ejemplo**. Es la pantalla de ReservaSala, el servicio que usamos como hilo conductor del libro.
+
+1. Cambia el texto del botón principal por un verbo más preciso («Reservar sala»).
+2. La lista ocupa casi toda la pantalla. Redúcela y añade un **campo** «Fecha» y otro «Número de personas» encima: ¿qué se gana y qué se pierde?
+3. Añade un **aviso** para el estado «No hay salas libres a esa hora» (consulta el [Tema 8](08-estados.qmd) sobre estados).
+4. Descarga el PNG y compáralo con la primera versión.
+
+### Ejercicio 2 · La misma pantalla en escritorio {.unnumbered}
+
+Cambia el lienzo a **escritorio** y redistribuye los bloques en la retícula de 12 columnas: filtros a la izquierda (3 columnas) y resultados a la derecha (9 columnas). La barra de pestañas del móvil ya no tiene sentido: sustitúyela por la cabecera con menú.
+
+### Ejercicio 3 · Tres alternativas en diez minutos {.unnumbered}
+
+Como en los *crazy 8s* del [Tema 6](06-storyboards.qmd), dibuja **tres** versiones distintas de la pantalla de inicio de ReservaSala y descarga cada una en SVG. No busques la buena: busca que sean diferentes (por ejemplo, una centrada en la búsqueda, otra en la próxima reserva y otra en las salas favoritas).
+
+::: {.callout-tip}
+## Para el reto
+Los SVG descargados se abren en Figma o Penpot como capas editables: puedes empezar el esquema aquí y terminarlo allí. En la entrega, explica en dos líneas qué problema de la revisión resolviste y cómo.
+:::

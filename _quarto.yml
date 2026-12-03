@@ -3,15 +3,17 @@ project:
   output-dir: _book
   resources:
   - laboratorio.js
+  - editor-esquemas.js
   - fuentes
   - datos
-  - webr
-  - webr-repo
   - plantillas
   - pdf
   - moodle
   - sw.js
 book:
+  repo-url: https://github.com/pablosancheznunez/prototipos-baja-fidelidad
+  repo-branch: main
+  repo-actions: [edit, issue, source]
   title: Esquemas de página y prototipos de baja fidelidad
   subtitle: Guía interactiva para el Máster Universitario en Experiencia de Usuario y Análisis de Información Digital
   author:
@@ -36,7 +38,7 @@ book:
         href: pdf/prototipos-baja-fidelidad.epub
   page-footer:
     left: © 2026 [Pablo Sánchez-Núñez](https://pablosancheznunez.com) · [ORCID 0000-0001-7845-9506](https://orcid.org/0000-0001-7845-9506) · Texto bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es)
-    right: Universidad Carlos III de Madrid · Hecho con [Quarto](https://quarto.org) y [webR](https://docs.r-wasm.org/webr/latest/)
+    right: Universidad Carlos III de Madrid · Hecho con [Quarto](https://quarto.org) y [R](https://www.r-project.org)
   chapters:
   - index.qmd
   - 00-r-en-el-libro.qmd
@@ -59,6 +61,7 @@ book:
   - 94-patrones.qmd
   - 95-casos.qmd
   - 96-analisis-real.qmd
+  - 97-editor-esquemas.qmd
   - 90-uxlearn.qmd
   - 91-guia-docente.qmd
   - 92-glosario.qmd
@@ -66,6 +69,7 @@ lang: es
 crossref:
   chapters: false
 filters:
+- ficha.lua
 - webex
 - interactivos
 - glosario.lua
@@ -74,7 +78,7 @@ csl: apa.csl
 link-citations: true
 citations-hover: true
 format:
-  live-html:
+  html:
     theme:
       light:
       - cosmo
@@ -96,11 +100,6 @@ format:
     include-in-header:
     - laboratorio.html
     include-after-body:
+    - interfaz.html
     - accesibilidad.html
     - progreso.html
-webr:
-  engine-url: webr/
-  repos:
-  - webr-repo
-  resources:
-  - datos

@@ -102,6 +102,18 @@ Para comunicar el concepto a la dirección de la biblioteca:
 Cada viñeta muestra **contexto**, **acción** y **emoción**. El *storyboard* no detalla la interfaz: cuenta por qué importa.
 :::
 
+## Proyecto ReservaSala {.unnumbered}
+
+::: {.callout-note appearance="default" icon="false"}
+## ReservaSala · paso 6 de 12: Contar el contexto de uso
+
+El flujo no dice dónde ni cuándo se reserva: en el pasillo, con el móvil, con cinco minutos entre clases.
+
+**Tu tarea.** Dibuja un *storyboard* de seis viñetas de una estudiante que necesita una sala «ahora». Después haz unos *crazy 8s* de la pantalla de inicio y elige dos ideas para el tema siguiente.
+
+*ReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.*
+:::
+
 ## Ejercicios graduados
 
 **Básico.** Dibuja un *storyboard* de cuatro viñetas para el caso de un estudiante que no encuentra sala.

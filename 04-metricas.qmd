@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Tema 4. Hitos, objetivos y métricas {#sec-tema4}
 
 ::: {.callout-note appearance="default"}
@@ -87,8 +83,7 @@ Las pruebas de prototipos se hacen con pocas personas, a menudo cinco. Con muest
 
 `tasa_exito()` calcula la tasa con su intervalo; `tiempo_tipico()`, la media geométrica; `puntuacion_sus()`, el SUS de cada participante.
 
-```{webr}
-#| autorun: true
+```{r}
 source("datos/funciones_ux.R")
 tasa_exito(exitos = 4, n = 5)
 tiempos <- c(32, 41, 38, 45, 120)
@@ -99,77 +94,57 @@ c(media = mean(tiempos), media_geometrica = tiempo_tipico(tiempos))
 
 En la prueba con el prototipo en papel, 3 de 8 participantes reservaron la sala sin ayuda. Calcula el **límite superior** del intervalo de confianza: ¿es probable que la tasa real llegue al 70 %?
 
-```{webr}
-#| exercise: t4_intervalo
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 ```
 
-```{webr}
-#| exercise: t4_intervalo
+```{.r .huecos respuestas='["8"]'}
 t <- tasa_exito(exitos = 3, n = ______)
 t["superior"]
 ```
 
-::: {.hint exercise="t4_intervalo"}
+::: {.callout-tip collapse="true"}
+## Pista
 `n` es el número total de participantes.
 :::
 
-::: {.solution exercise="t4_intervalo"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 t <- tasa_exito(exitos = 3, n = 8)
 t["superior"]
 ```
+
 El límite superior es 0,70 (0,696): aun en el mejor caso razonable, la tasa real apenas llegaría al 70 %. Con solo ocho personas ya sabemos lo importante: la tarea necesita cambios antes de seguir.
 :::
-
-```{webr}
-#| exercise: t4_intervalo
-#| check: true
-if (isTRUE(all.equal(unname(as.numeric(.result)), unname(tasa_exito(3, 8)["superior"])))) {
-  list(correct = TRUE, message = paste0("Correcto: límite superior ", round(as.numeric(.result), 2), "."))
-} else {
-  list(correct = FALSE, message = "Hubo 8 participantes.")
-}
-```
 
 ### Ejercicio 4.2 {.unnumbered}
 
 `respuestas_sus` contiene las respuestas de 12 participantes a un prototipo navegable. Calcula la **mediana** de sus puntuaciones SUS.
 
-```{webr}
-#| exercise: t4_sus
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 ```
 
-```{webr}
-#| exercise: t4_sus
+```{.r .huecos respuestas='["median"]'}
 sus <- puntuacion_sus(respuestas_sus[, -1])   # [, -1] quita la columna del participante
 ______(sus)
 ```
 
-::: {.hint exercise="t4_sus"}
+::: {.callout-tip collapse="true"}
+## Pista
 La función de la mediana es `median()`.
 :::
 
-::: {.solution exercise="t4_sus"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 sus <- puntuacion_sus(respuestas_sus[, -1])
 median(sus)
 ```
+
 75: por encima del umbral de 70 que Bangor et al. consideran aceptable. Con `aceptabilidad_sus(sus)` puedes ver la categoría de cada participante.
 :::
-
-```{webr}
-#| exercise: t4_sus
-#| check: true
-if (isTRUE(all.equal(as.numeric(.result), 75))) {
-  list(correct = TRUE, message = "Correcto: mediana SUS = 75.")
-} else {
-  list(correct = FALSE, message = "Aplica median() al vector sus.")
-}
-```
 
 ![El marco HEART (Rodden, Hutchinson y Fu, 2010): cinco categorías para elegir las métricas de una experiencia.](figuras/t4_heart.svg){#fig-t4-heart fig-alt="Cinco tarjetas: H, felicidad (satisfacción, SUS, NPS); E, implicación (frecuencia e intensidad de uso); A, adopción (personas nuevas que lo empiezan a usar); R, retención (personas que vuelven); T, éxito en la tarea (tasa de éxito, tiempo, errores)."}
 
@@ -261,6 +236,18 @@ La biblioteca quiere saber si ReservaSala funciona. Con el marco **HEART** (Goog
 Además, una métrica propia del problema: **% de reservas no presentadas**, que debería bajar.
 :::
 
+## Proyecto ReservaSala {.unnumbered}
+
+::: {.callout-note appearance="default" icon="false"}
+## ReservaSala · paso 4 de 12: Fijar objetivos medibles
+
+El equipo de la biblioteca pregunta cómo sabrán si ReservaSala funciona.
+
+**Tu tarea.** Elige una métrica del marco HEART para el éxito en la tarea («reservar una sala para hoy») y fija un objetivo SMART. Decide cuántas personas participarán en la primera prueba y qué podrás concluir con ese número (usa el laboratorio del intervalo de confianza).
+
+*ReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.*
+:::
+
 ## Ejercicios graduados
 
 **Básico.** Define un objetivo, una señal y una métrica de *task success* para la cancelación de reservas.
@@ -274,7 +261,6 @@ Objetivo: cancelar es rápido. Señal: cancelaciones completadas desde la notifi
 ::: {.webex-solution boton="Ver solución"}
 Es una métrica de vanidad: crece siempre y no dice si la app resuelve el problema. Son mejores las métricas ligadas a objetivos (reservas completadas, no presentados, retención).
 :::
-
 
 ## Actividades
 

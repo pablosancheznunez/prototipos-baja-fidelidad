@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Tema 7. Esquemas de página en papel y en pantalla {#sec-tema7}
 
 ::: {.callout-note appearance="default"}
@@ -122,8 +118,7 @@ Empezar por el móvil (*mobile first*) obliga a priorizar: si algo no cabe, quiz
 
 `rejilla()` calcula la posición de cada columna; `ancho_bloque()`, el ancho de un bloque que ocupa varias columnas; y `caracteres_por_linea()`, cuántos caracteres caben en una línea (la longitud cómoda de lectura está entre 45 y 75).
 
-```{webr}
-#| autorun: true
+```{r}
 source("datos/funciones_ux.R")
 r <- rejilla(ancho = 1440, columnas = 12, medianil = 24, margen = 80)
 attr(r, "ancho_columna")
@@ -135,39 +130,29 @@ caracteres_por_linea(ancho_bloque(8), tamano = 18)
 
 En móvil se usan 4 columnas sobre 375 px, con 16 px de medianil y 16 px de margen. ¿Cuánto mide cada columna?
 
-```{webr}
-#| exercise: t7_movil
-#| setup: true
+```{r}
+#| include: false
 source("datos/funciones_ux.R")
 ```
 
-```{webr}
-#| exercise: t7_movil
+```{.r .huecos respuestas='["4"]'}
 r <- rejilla(ancho = 375, columnas = ______, medianil = 16, margen = 16)
 attr(r, "ancho_columna")
 ```
 
-::: {.hint exercise="t7_movil"}
+::: {.callout-tip collapse="true"}
+## Pista
 La rejilla de móvil del enunciado tiene 4 columnas.
 :::
 
-::: {.solution exercise="t7_movil"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 r <- rejilla(ancho = 375, columnas = 4, medianil = 16, margen = 16)
 attr(r, "ancho_columna")
 ```
+
 (375 − 32 − 48) / 4 = 73,75 px.
 :::
-
-```{webr}
-#| exercise: t7_movil
-#| check: true
-if (isTRUE(all.equal(as.numeric(.result), 73.75))) {
-  list(correct = TRUE, message = "Correcto: 73,75 px por columna.")
-} else {
-  list(correct = FALSE, message = "La rejilla tiene 4 columnas.")
-}
-```
 
 ## Laboratorio: calcula tu rejilla {#lab-t7-rejilla}
 
@@ -318,6 +303,18 @@ Segunda versión:
 Resultado: seis salas visibles por pantalla y la comparación es inmediata. Las anotaciones del esquema explican el comportamiento (qué pasa al pulsar, qué se ordena primero).
 :::
 
+## Proyecto ReservaSala {.unnumbered}
+
+::: {.callout-note appearance="default" icon="false"}
+## ReservaSala · paso 7 de 12: Esquemas de las pantallas clave
+
+Ya sabes qué pantallas hay y en qué contexto se usan. Es el momento de decidir qué contiene cada una y en qué orden.
+
+**Tu tarea.** Dibuja en papel las tres pantallas del camino feliz y pásalas a digital con el [editor de esquemas](97-editor-esquemas.qmd), que trae ReservaSala como ejemplo. Comprueba la jerarquía con la prueba de los cinco segundos de este tema.
+
+*ReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.*
+:::
+
 ## Ejercicios graduados
 
 **Básico.** Anota el esquema de la lista con cinco comentarios de comportamiento.
@@ -331,7 +328,6 @@ Ejemplos: orden por disponibilidad más cercana; la fila completa es pulsable; e
 ::: {.webex-solution boton="Ver solución"}
 Por ejemplo: lista a la izquierda y mapa del edificio a la derecha, sincronizados (al pasar por una sala se resalta en el mapa). La jerarquía debe mantenerse.
 :::
-
 
 ## Actividades
 
